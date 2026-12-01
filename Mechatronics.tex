@@ -105,7 +105,7 @@
 
 % --- ABSTRACT ---
 \section*{Abstract}
-Manual cleaning of skyscraper glass façades exposes workers to severe fall hazards and is highly dependent on weather conditions. While existing commercial window-cleaning robots can clean single panes, they often fail when encountering raised window frames (mullions) that interrupt their vacuum seals and drive tracks. This proposal will address the design and development of a smart autonomous window-cleaning robot featuring a three-module rack-and-pinion frame-crossing mechanism. The proposed system, derived from the Mantis-mini fa\c{c}ade robot, will utilize three suction modules suspended in a row from a common rack-and-pinion frame. Each module will have an impeller-evacuated suction chamber, a differential wheel drive, a cleaning brush, and a linear-actuated lifting mechanism. The two end modules will travel along the frame on their own pinions, while the fixed centre module will carry the battery pack, the water tank, and the pump for the whole robot. During normal operation, all three modules will maintain adhesion while their differential wheels drive the robot. To cross a frame, the modules will be lifted and carried across it one at a time by the rack-and-pinion drive while the other two maintain adhesion, so that the robot is held by two modules and guided by a rigid frame throughout the transfer. The methodology will include requirements engineering, 3D CAD modeling, finite element analysis (FEA) of the rack frame and lifting mechanism, Lagrangian dynamic modeling, and PID control tuning. A physical prototype will be built and validated on a \(1.2\text{ m} \times 2.0\text{ m}\) instrumented vertical glass rig to evaluate adhesion, path tracking, and frame-crossing success. 
+Manual cleaning of skyscraper glass façades exposes workers to severe fall hazards and is highly dependent on weather conditions. While existing commercial window-cleaning robots can clean single panes, they often fail when encountering raised window frames (mullions) that interrupt their vacuum seals and drive tracks. This proposal will address the design and development of a smart autonomous window-cleaning robot featuring a three-module rack-and-pinion frame-crossing mechanism. The proposed system, derived from the Mantis-mini fa\c{c}ade robot, will utilize three suction modules suspended in a row from a common rack-and-pinion frame. Each module will have an impeller-evacuated suction chamber, a differential wheel drive, a sliding microfibre cleaning towel, and a linear-actuated lifting mechanism. The two end modules will travel along the frame on their own pinions, while the fixed centre module will carry the battery pack, the water tank, and the pump for the whole robot. During normal operation, all three modules will maintain adhesion while their differential wheels drive the robot. To cross a frame, the modules will be lifted and carried across it one at a time by the rack-and-pinion drive while the other two maintain adhesion, so that the robot is held by two modules and guided by a rigid frame throughout the transfer. The methodology will include requirements engineering, 3D CAD modeling, finite element analysis (FEA) of the rack frame and lifting mechanism, Lagrangian dynamic modeling, and PID control tuning. A physical prototype will be built and validated on a \(1.2\text{ m} \times 2.0\text{ m}\) instrumented vertical glass rig to evaluate adhesion, path tracking, and frame-crossing success. 
 
 \textbf{Keywords:} Active suction, autonomous coverage, façade cleaning, frame crossing, mechatronics, rack and pinion.
 
@@ -171,7 +171,7 @@ The primary contribution of this project will be an integrated, testable electro
 To address the requirement of navigating raised window frames on flat glass façades, three distinct conceptual architectures will be developed and evaluated.
 
 \subsubsection{Concept 1: Articulated Three-Module Crawler}
-The first concept will be a three-module crawler based on the Mantis-mini glass fa\c{c}ade robot of Parween et al.~[5]. Three suction modules will hang in a row from a common upper frame. Each module will have an impeller-evacuated suction chamber, a differential wheel drive, a cleaning brush, and a linear-actuated lifting mechanism, and will be free to rotate on its holder bearing. Two changes will be made to the reference design. First, the fixed support frames will be replaced by a rack-and-pinion frame: the two end modules will each travel along the frame on their own pinion, each pinion engaging one of the two racks, while still rotating on their holder bearings, so that each cleaning module can be positioned in two dimensions. Second, the centre module will be fixed to the frame and will carry the battery pack, the water tank, and the pump, supplying power and water to all three modules.
+The first concept will be a three-module crawler based on the Mantis-mini glass fa\c{c}ade robot of Parween et al.~[5]. Three suction modules will hang in a row from a common upper frame. Each module will have an impeller-evacuated suction chamber, a differential wheel drive, a sliding microfibre cleaning towel, and a linear-actuated lifting mechanism, and will be free to rotate on its holder bearing. Two changes will be made to the reference design. First, the fixed support frames will be replaced by a rack-and-pinion frame: the two end modules will each travel along the frame on their own pinion, each pinion engaging one of the two racks, while still rotating on their holder bearings, so that each cleaning module can be positioned in two dimensions. Second, the centre module will be fixed to the frame and will carry the battery pack, the water tank, and the pump, supplying power and water to all three modules.
 
 During standard cleaning, all three modules will share the traction load and steer via differential drive. When a raised frame is detected, the modules will be lifted and carried across the obstacle one at a time while the remaining two modules maintain adhesion. This design offers high fault tolerance through physical redundancy, and its rigid rack frame guides every transfer. In return, it requires the coordination of three modules, multi-chamber pressure regulation, and reliance on coordinated control algorithms during transition.
 
@@ -318,6 +318,51 @@ A qualitative comparison will be conducted to evaluate the three concepts agains
 \textbf{Selection and Justification:} 
 Based on the qualitative evaluation, \textbf{Concept 1} will be selected as the preferred design. It builds on an academically proven platform, and two of its three suction modules hold the robot at all times, which gives redundant adhesion during frame-crossing. Replacing the fixed support frames with a rack-and-pinion frame guides each module rigidly across the window frame, which limits the pendulum effect associated with articulated crawlers, and the fixed centre module makes the robot self-contained by carrying its own battery and water supply. Concept 2 has a simpler main body, but during transfer it relies on four long cantilevered arms and small anchor cups with no redundant adhesion, while Concept 3 depends on building-specific rooftop infrastructure. The additional coordination effort of Concept 1 will be handled by the embedded control architecture.
 
+\subsection{Preliminary Design of the Selected Concept}
+The selected concept has been taken one step further into a preliminary design, so that the sizing work described in the next subsection starts from definite values. Table~\ref{tab:design} lists the preliminary design parameters, Figure~\ref{fig:cadiso} shows the preliminary CAD model, and Figure~\ref{fig:cadviews} gives its principal dimensions. The full dimensioned drawing sheets accompany this proposal as a separate drawing file. Compared with the concept sketch in Figure~\ref{fig:concept1}, the pinion of each end module is now a separate gear on the carriage, driven directly by the traverse motor, instead of a toothed ring around the module holder.
+
+Each module will clean with a microfibre towel held on a compliant foam backing. The towel will not rotate: it will wipe the glass as the robot moves, wetted by a spray manifold that is supplied from the centre module. This removes one motor from each module, and the drag of the towel on the glass is included in the traction and suction requirements. The values in Table~\ref{tab:design} are starting points. The friction coefficients, the towel contact force, the lift stroke, and the bearing size will be confirmed by test and by finite element analysis before the design is fixed.
+
+\begin{table}[H]
+\centering
+\caption{Preliminary Design Parameters of the Selected Concept}
+\label{tab:design}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{7.0cm}|>{\raggedright\arraybackslash}p{7.6cm}|}
+\hline
+\textbf{Parameter} & \textbf{Preliminary value} \\ \hline
+Total robot mass & 8.4 kg \\ \hline
+Mass per module & 2.8 kg \\ \hline
+Design safety factor & 1.5 \\ \hline
+Friction coefficient on wet glass (assumed) & 0.30 \\ \hline
+Effective suction area per module & 0.020 m\textsuperscript{2} (100 mm $\times$ 200 mm chamber) \\ \hline
+Design suction pressure, two modules holding & 12.0 kPa \\ \hline
+Towel drag, three modules (assumed) & 9 N \\ \hline
+Rack frame & Two 40 $\times$ 40 $\times$ 3 mm square tubes, aluminium 6061, 1140 mm long \\ \hline
+End-module travel, measured from the centre & 240 mm to 500 mm \\ \hline
+Rack and pinion & Module 2, 20 teeth, 40 mm pitch diameter, 10 mm face width \\ \hline
+Traverse motor torque & 0.75 N\,m \\ \hline
+Lift actuator & 100 N, 50 mm stroke \\ \hline
+Wheel diameter and drive motor torque & 60 mm; at least 1.3 N\,m per wheel \\ \hline
+Holder bearing (candidate) & 608ZZ \\ \hline
+Overall size & 1216 $\times$ 313 $\times$ 275 mm \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{cad/Mechatronics_isometric.png}
+    \caption{Preliminary CAD model of the selected concept on a glass pane: three suction modules on the rack-and-pinion frame, with the battery, the water tank, and the control electronics on the fixed centre module.}
+    \label{fig:cadiso}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{cad/Mechatronics_views.png}
+    \caption{Top and front views of the preliminary CAD model with its principal dimensions in millimetres. The end modules are shown at full extension.}
+    \label{fig:cadviews}
+\end{figure}
+
 \subsection{Mechanical Design and Analysis Workflow}
 The mechanical design will begin with analytical sizing prior to CAD development. The primary mathematical focus will be on three items: the suction force each module needs to hold the robot while only two modules are attached, the force and torque the rack-and-pinion drive needs to carry a lifted module or the rack frame, and the bending of the rack frame while a lifted module overhangs the attached ones. The shear force and bending moment equations will be formulated to determine the required frame section and material yield strength to prevent excessive deflection, which would otherwise disturb the gear mesh and the seals of the attached modules.
 
@@ -334,6 +379,7 @@ The physical prototype will be constructed using a 24V DC architecture. The syst
     \item \textbf{Actuation:} Geared DC motors with encoders for the differential drive of each module, geared motors for the rack-and-pinion traverse of the two end modules, and linear actuators for the lifting mechanisms.
     \item \textbf{Adhesion:} An impeller-evacuated suction chamber with a pressure sensor in each of the three modules.
     \item \textbf{Supply:} A battery pack, a water tank, and a pump carried by the fixed centre module.
+    \item \textbf{Cleaning:} A replaceable microfibre towel on a compliant backing in each module, wetted by a spray manifold.
     \item \textbf{Sensors:} Time-of-Flight (ToF) sensors and inductive proximity sensors for frame detection.
     \item \textbf{Control:} A real-time microcontroller for low-level PID loops and an ESP32 module for supervisory telemetry.
 \end{itemize}
