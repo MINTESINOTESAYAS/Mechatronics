@@ -4,9 +4,14 @@ Three suction modules hang from a rack-and-pinion frame. The two end modules tra
 
 All dimensions are in millimetres.
 
+The separate STEP files use the same coordinates as the whole robot, so they line up when inserted at the origin of one assembly. Module 1 is shown at full extension, 500 from the frame centre.
+
 | File | Contents |
 |---|---|
 | `Mechatronics_model.step` | 3D assembly with named, coloured parts. Open it in SolidWorks with File > Open and the file type set to STEP. |
+| `Mechatronics_module1.step` | Module 1 with its carriage: suction module, steerable holder, guide blocks, pinion and traverse motor (58 parts). |
+| `Mechatronics_upper_frame.step` | Upper rack frame only: two tubes, two racks, guide rails and end plates (10 parts). |
+| `Mechatronics_module1_on_frame.step` | Module 1 with its carriage on the upper frame (68 parts). |
 | `Mechatronics_drawing_sheet1_assembly.png` | Sheet 1 (A1, 1:2.5): general arrangement in front, top, right and isometric views, with the design data table. |
 | `Mechatronics_drawing_sheet2_module.png` | Sheet 2 (A1, 1:1.5): end module with its carriage in front, top, right and isometric views, and a 1:1 detail of the rack-and-pinion drive. |
 | `Mechatronics_drawings.pdf` | Both sheets as a PDF. |
@@ -38,6 +43,8 @@ The calculation record does not give the remaining dimensions. They are layout v
 pip install cadquery matplotlib pillow
 python3 drawings.py            # all files, about three minutes
 FAST=1 python3 drawings.py     # half resolution, no STEP file, for layout checks
+python3 model.py               # the four STEP files only
+python3 model.py --parts       # only the three separate STEP files
 python3 model.py --check       # lists parts that overlap
 ```
 
