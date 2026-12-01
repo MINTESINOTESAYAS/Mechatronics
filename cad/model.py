@@ -10,7 +10,8 @@ values are layout dimensions chosen to fit around them.  All dimensions are in
 millimetres.  Axes: X along the rack frame, Y across it, Z away from the glass
 (glass surface at Z = 0).
 
-Run `python3 model.py` to write the STEP assembly, which SolidWorks can open.
+Run `python3 model.py` to write the STEP files, which SolidWorks can open: the whole
+robot, module 1 with its carriage, the upper rack frame, and module 1 on the frame.
 """
 import math
 import cadquery as cq
@@ -300,8 +301,28 @@ def build_module_detail(half=125.0, drive=True, module=True):
     return p
 
 
-def write_step(parts, path):
-    assy = cq.Assembly(name="Mechatronics_window_cleaning_robot")
+def build_module1():
+    """Module 1 with its carriage, at its place in the assembly (module axis at x = -S_SHOWN)."""
+    p = placed(suction_module(), -S_SHOWN, 0, prefix="module 1: ")
+    p += placed(carriage(), -S_SHOWN, 0, prefix="module 1: ")
+    return p
+
+
+def build_upper_frame():
+    """Upper rack frame only: two tubes, two racks, guide rails and end plates."""
+    return rack_frame()
+
+
+def sub_assemblies():
+    """Separate STEP files: (file name, assembly name, parts).  All use the assembly coordinates."""
+    m1, fr = build_module1(), build_upper_frame()
+    return [("Mechatronics_module1.step", "Mechatronics_module1_with_carriage", m1),
+            ("Mechatronics_upper_frame.step", "Mechatronics_upper_frame", fr),
+            ("Mechatronics_module1_on_frame.step", "Mechatronics_module1_on_frame", fr + m1)]
+
+
+def write_step(parts, path, name="Mechatronics_window_cleaning_robot"):
+    assy = cq.Assembly(name=name)
     used = {}
     for name, wp, col in parts:
         n = name.replace(":", "").replace(" ", "_").replace("(", "").replace(")", "")
@@ -340,4 +361,9 @@ if __name__ == "__main__":
         for a, b, v in check_clearances(parts):
             print(f"overlap {v:8.1f} mm3: {a}  /  {b}")
     else:
-        write_step(parts, os.path.join(here, "Mechatronics_model.step"))
+        if "--parts" not in sys.argv:              # --parts: only the separate sub-assembly files
+            write_step(parts, os.path.join(here, "Mechatronics_model.step"))
+        for fname, aname, sub in sub_assemblies():
+            write_step(sub, os.path.join(here, fname), aname)
+            sb = cq.Compound.makeCompound([w.val() for _, w, _ in sub]).BoundingBox()
+            print(f"{fname}: {len(sub)} parts; {sb.xlen:.1f} x {sb.ylen:.1f} x {sb.zlen:.1f} mm")
